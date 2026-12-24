@@ -78,7 +78,7 @@ Requirements on Windows: Python 3.13, Pillow, numpy, cairosvg, and a Cairo runti
 & "C:\Users\syste\AppData\Local\Programs\Python\Python313\python.exe" verify_signature.py
 ```
 
-Rebuild takes about a minute. To host somewhere else, set `SIGNATURE_ASSET_BASE` before rebuilding:
+Rebuild takes a few seconds. To host somewhere else, set `SIGNATURE_ASSET_BASE` before rebuilding:
 
 ```powershell
 $env:SIGNATURE_ASSET_BASE = "https://your-domain.example/gifs/"
