@@ -39,7 +39,7 @@ GitHub Pages hosts the GIFs over public HTTPS, so Gmail can load them from anywh
 | `gifs/photo.gif` | 4-strip photo reveal, 150 × 150 logical px (300 × 300 px at 2x). |
 | `gifs/text-top.gif` | Logo + company, name + badge/check, title: 240 × 96 logical px (480 × 192 px), y=20..116. |
 | `gifs/text-bottom.gif` | Company + email: 240 × 90 logical px (480 × 180 px), y=118..208. |
-| `gifs/text-badge.gif` | Combined text + badge GIF (240 × 188 logical px) kept as a single-asset deliverable/alternative. |
+| `gifs/text-badge.gif` | Combined text + badge GIF (240 × 188 logical px) kept as a single-asset deliverable; it reserves the blank rule band and is not referenced by `signature.html` (which uses the two split GIFs so the horizontal rule can be a real table border). |
 | `build/final-frame.png`, `build/final-frame@2x.png` | Rendered final frame at 1x and 2x. |
 | `build/animation-contact-sheet.png` | Actual GIF frames assembled at 10 points across the timeline. |
 | `build/preview-initial.png` | Browser screenshot of `preview.html`. |
@@ -59,6 +59,7 @@ GitHub Pages hosts the GIFs over public HTTPS, so Gmail can load them from anywh
 
 ## Design notes
 
+- **Gmail's 10,000-character limit:** Gmail rejects a signature when its stored HTML crosses 10,000 characters, and it counts tags, inline CSS, links and image URLs (not just visible text). The paste-ready root table is deliberately compact: about **6,200 characters** including every URL, attribute and inline style. That leaves roughly 3,800 characters of headroom for Gmail's own clean-up/normalisation. `verify_signature.py --hosted` reads the actual clipboard HTML from the copy button and checks the limit.
 - **Why text is split into two GIFs:** Gmail strips `position`, negative margins, and CSS overlays, so a single text image cannot reliably sit under a real HTML horizontal rule. The text is split at the rule line; the 2 px rule is a genuine `border-top` on a table cell, and both GIF slices play on the same clock so they read as one animation.
 - **Horizontal rule:** `border-top:2px solid #000000` on a zero-height cell in the right 240 px table, at y=116..118, x=262..502.
 - **Vertical rule:** `border-left:2px solid #000000` on a zero-width cell in the left 234 px table, at x=62..64, y=20..200.
